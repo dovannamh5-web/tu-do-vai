@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tủ đồ vải</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tủ đồ vải">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fde3ee">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* shell: pink strip under the status bar, white strip over the home bar, the Apps Script app in between */
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#fde3ee}
+iframe{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;background:#fff8fa}
+#splash{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:#fff8fa;font:600 17px system-ui,sans-serif;color:#d94f86;transition:opacity .3s}
+#splash img{width:96px;height:96px;border-radius:22px}
+#splash.off{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<iframe id="app" title="Tủ đồ vải" src="https://script.google.com/macros/s/AKfycbyHklu6DWcy_2_JOooIUtxJzEjlYBENb2RmZWdvU1RThuNRuQNaqnCDYanhI0aAdb82VA/exec" allow="clipboard-write"></iframe>
+<div id="splash"><img src="apple-touch-icon.png" alt="">Đang mở Tủ đồ vải…</div>
+<script>
+document.getElementById('app').addEventListener('load',()=>document.getElementById('splash').classList.add('off'));
+</script>
+</body>
+</html>
